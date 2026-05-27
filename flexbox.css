@@ -1,0 +1,203 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, sans-serif;
+    background: #f8f9fa;
+    color: #333;
+}
+
+/* ============ NAVBAR ============ */
+/* Dùng Flexbox: justify-content: space-between chia 3 vùng ra 2 đầu + giữa */
+.navbar {
+    display: flex;
+    align-items: center;          /* căn dọc giữa tất cả items */
+    justify-content: space-between; /* logo trái, menu giữa, buttons phải */
+    padding: 0 32px;
+    height: 64px;
+    background: #16213e;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.2);
+}
+
+.nav-logo {
+    font-size: 20px;
+    font-weight: 700;
+    color: #0f3460;
+    color: #e94560;
+    flex-shrink: 0;
+}
+
+/* Menu nằm giữa navbar */
+.nav-menu {
+    display: flex;
+    list-style: none;
+    gap: 8px;
+}
+
+.nav-menu li a {
+    text-decoration: none;
+    color: #ccc;
+    padding: 8px 16px;
+    border-radius: 6px;
+    font-size: 14px;
+    transition: color 0.2s, background 0.2s;
+    display: block;
+    position: relative;
+}
+
+/* Underline effect khi hover */
+.nav-menu li a::after {
+    content: '';
+    position: absolute;
+    bottom: 4px;
+    left: 16px;
+    right: 16px;
+    height: 2px;
+    background: #e94560;
+    transform: scaleX(0);
+    transition: transform 0.2s;
+}
+
+.nav-menu li a:hover {
+    color: #fff;
+    background: rgba(255,255,255,0.08);
+}
+
+.nav-menu li a:hover::after {
+    transform: scaleX(1);
+}
+
+/* Buttons bên phải */
+.nav-actions {
+    display: flex;
+    gap: 10px;
+    flex-shrink: 0;
+}
+
+.btn-login {
+    padding: 8px 18px;
+    background: transparent;
+    border: 1.5px solid #e94560;
+    color: #e94560;
+    border-radius: 6px;
+    font-size: 13px;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.btn-login:hover {
+    background: #e94560;
+    color: #fff;
+}
+
+.btn-register {
+    padding: 8px 18px;
+    background: #e94560;
+    border: none;
+    color: #fff;
+    border-radius: 6px;
+    font-size: 13px;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.btn-register:hover {
+    background: #c73652;
+}
+
+/* ============ MAIN ============ */
+.main {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 40px 20px;
+}
+
+.section-title {
+    font-size: 26px;
+    font-weight: 700;
+    color: #16213e;
+    margin-bottom: 28px;
+}
+
+/* ============ CARD CONTAINER — Flexbox 4 cột ============ */
+.card-container {
+    display: flex;
+    flex-wrap: wrap;           /* xuống hàng khi đủ items */
+    gap: 20px;
+}
+
+/* ============ CARD ============ */
+/* Bên trong card cũng dùng flex column để nút luôn dính đáy */
+.card {
+    flex: 0 0 calc(25% - 15px); /* 4 cột, trừ đi phần gap */
+    background: #fff;
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    display: flex;
+    flex-direction: column;     /* layout dọc bên trong card */
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.card:hover {
+    transform: translateY(-5px); /* nổi lên khi hover */
+    box-shadow: 0 12px 30px rgba(0,0,0,0.15);
+}
+
+.card-image {
+    height: 140px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 52px;
+}
+
+.card-info {
+    padding: 14px 16px;
+    flex: 1;  /* chiếm phần còn lại, đẩy nút xuống đáy */
+}
+
+.card-name {
+    font-size: 15px;
+    font-weight: 600;
+    color: #16213e;
+    margin-bottom: 6px;
+}
+
+.card-desc {
+    font-size: 12px;
+    color: #888;
+    line-height: 1.5;
+    margin-bottom: 10px;
+}
+
+.card-price {
+    font-size: 16px;
+    font-weight: 700;
+    color: #e94560;
+}
+
+/* Nút Mua — margin-top: auto đẩy nút xuống đáy card dù content khác chiều cao */
+.btn-mua {
+    margin: 0 16px 16px;
+    padding: 10px;
+    background: #16213e;
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 500;
+    transition: background 0.2s;
+    margin-top: auto; /* đây là key — nút luôn dính đáy */
+}
+
+.btn-mua:hover {
+    background: #e94560;
+}

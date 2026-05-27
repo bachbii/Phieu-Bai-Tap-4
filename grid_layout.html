@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>B3 — Grid Layout E-Commerce</title>
+    <link rel="stylesheet" href="grid.css">
+</head>
+<body>
+
+    <div class="page-grid">
+
+        <!-- HEADER — grid-column: 1 / -1 (full width) -->
+        <header class="header">
+            <div class="header-content">
+                <span class="logo">🏪 GridMart</span>
+                <nav>
+                    <a href="#">Trang chủ</a>
+                    <a href="#">Sản phẩm</a>
+                    <a href="#">Flash sale</a>
+                    <a href="#">Liên hệ</a>
+                </nav>
+                <div class="header-right">
+                    <span>🔍</span>
+                    <span>🛒 (3)</span>
+                    <span>👤</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- HERO BANNER — full width -->
+        <section class="hero">
+            <div class="hero-text">
+                <h1>Sale Hè 2025</h1>
+                <p>Giảm đến 50% tất cả sản phẩm công nghệ</p>
+                <button class="btn-hero">Mua sắm ngay →</button>
+            </div>
+            <!-- Featured product nổi bật — dùng grid-column: span 2 -->
+            <div class="hero-featured">
+                <div class="featured-card">
+                    <div class="featured-icon">📱</div>
+                    <div>
+                        <div class="featured-tag">⭐ Nổi bật</div>
+                        <h3>iPhone 15 Pro Max</h3>
+                        <p>256GB, Titanium Natural</p>
+                        <strong>29.990.000đ</strong>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SIDEBAR FILTER -->
+        <aside class="sidebar">
+            <h3>Bộ lọc</h3>
+            
+            <div class="filter-group">
+                <h4>Danh mục</h4>
+                <label><input type="checkbox" checked> Điện thoại</label>
+                <label><input type="checkbox"> Laptop</label>
+                <label><input type="checkbox"> Máy tính bảng</label>
+                <label><input type="checkbox"> Phụ kiện</label>
+                <label><input type="checkbox"> Camera</label>
+            </div>
+
+            <div class="filter-group">
+                <h4>Thương hiệu</h4>
+                <label><input type="checkbox" checked> Apple</label>
+                <label><input type="checkbox"> Samsung</label>
+                <label><input type="checkbox"> Sony</label>
+                <label><input type="checkbox"> Dell</label>
+            </div>
+
+            <div class="filter-group">
+                <h4>Giá (triệu đồng)</h4>
+                <label><input type="checkbox"> Dưới 5 triệu</label>
+                <label><input type="checkbox" checked> 5 - 15 triệu</label>
+                <label><input type="checkbox"> 15 - 30 triệu</label>
+                <label><input type="checkbox"> Trên 30 triệu</label>
+            </div>
+
+            <button class="btn-filter">Áp dụng lọc</button>
+        </aside>
+
+        <!-- MAIN CONTENT — product grid 3 cột -->
+        <main class="main">
+            <div class="main-top">
+                <span>Hiển thị 1-6 / 48 sản phẩm</span>
+                <select>
+                    <option>Sắp xếp: Phổ biến nhất</option>
+                    <option>Giá tăng dần</option>
+                    <option>Giá giảm dần</option>
+                    <option>Mới nhất</option>
+                </select>
+            </div>
+
+            <!-- Grid sản phẩm bên trong main dùng grid con 3 cột -->
+            <div class="product-grid">
+                <div class="product-card">
+                    <div class="pcard-img" style="background: linear-gradient(135deg, #667eea, #764ba2);">📱</div>
+                    <div class="pcard-body">
+                        <span class="pcard-tag">Điện thoại</span>
+                        <h4>Samsung S24 Ultra</h4>
+                        <div class="pcard-price">25.990.000đ</div>
+                        <div class="pcard-rating">⭐⭐⭐⭐⭐ (128)</div>
+                        <button class="pcard-btn">Thêm vào giỏ</button>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <div class="pcard-img" style="background: linear-gradient(135deg, #f093fb, #f5576c);">💻</div>
+                    <div class="pcard-body">
+                        <span class="pcard-tag">Laptop</span>
+                        <h4>MacBook Air M3 13"</h4>
+                        <div class="pcard-price">32.490.000đ</div>
+                        <div class="pcard-rating">⭐⭐⭐⭐⭐ (95)</div>
+                        <button class="pcard-btn">Thêm vào giỏ</button>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <div class="pcard-img" style="background: linear-gradient(135deg, #4facfe, #00f2fe);">🎧</div>
+                    <div class="pcard-body">
+                        <span class="pcard-tag">Phụ kiện</span>
+                        <h4>AirPods Max Silver</h4>
+                        <div class="pcard-price">13.990.000đ</div>
+                        <div class="pcard-rating">⭐⭐⭐⭐ (67)</div>
+                        <button class="pcard-btn">Thêm vào giỏ</button>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <div class="pcard-img" style="background: linear-gradient(135deg, #43e97b, #38f9d7);">⌚</div>
+                    <div class="pcard-body">
+                        <span class="pcard-tag">Đồng hồ</span>
+                        <h4>Apple Watch Ultra 2</h4>
+                        <div class="pcard-price">21.990.000đ</div>
+                        <div class="pcard-rating">⭐⭐⭐⭐⭐ (54)</div>
+                        <button class="pcard-btn">Thêm vào giỏ</button>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <div class="pcard-img" style="background: linear-gradient(135deg, #fa709a, #fee140);">🖥️</div>
+                    <div class="pcard-body">
+                        <span class="pcard-tag">Màn hình</span>
+                        <h4>LG OLED 4K 27"</h4>
+                        <div class="pcard-price">17.990.000đ</div>
+                        <div class="pcard-rating">⭐⭐⭐⭐ (43)</div>
+                        <button class="pcard-btn">Thêm vào giỏ</button>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <div class="pcard-img" style="background: linear-gradient(135deg, #a18cd1, #fbc2eb);">📷</div>
+                    <div class="pcard-body">
+                        <span class="pcard-tag">Camera</span>
+                        <h4>Sony ZV-E10 II</h4>
+                        <div class="pcard-price">22.990.000đ</div>
+                        <div class="pcard-rating">⭐⭐⭐⭐⭐ (31)</div>
+                        <button class="pcard-btn">Thêm vào giỏ</button>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- ADS SIDEBAR -->
+        <aside class="ads">
+            <h4>Quảng cáo</h4>
+            <div class="ad-banner">
+                <div class="ad-icon">🎁</div>
+                <p>Mua 2 tặng 1</p>
+                <small>Phụ kiện Apple</small>
+            </div>
+            <div class="ad-banner" style="background: linear-gradient(135deg, #667eea, #764ba2);">
+                <div class="ad-icon">⚡</div>
+                <p>Flash Sale</p>
+                <small>Hôm nay 20h-22h</small>
+            </div>
+            <div class="ad-banner" style="background: linear-gradient(135deg, #f093fb, #f5576c);">
+                <div class="ad-icon">🚚</div>
+                <p>Free Ship</p>
+                <small>Đơn từ 500k</small>
+            </div>
+        </aside>
+
+        <!-- FOOTER — full width -->
+        <footer class="footer">
+            <div class="footer-grid">
+                <div>
+                    <h4>🏪 GridMart</h4>
+                    <p>Hệ thống bán lẻ công nghệ hàng đầu Việt Nam</p>
+                </div>
+                <div>
+                    <h4>Về chúng tôi</h4>
+                    <ul>
+                        <li><a href="#">Giới thiệu</a></li>
+                        <li><a href="#">Tuyển dụng</a></li>
+                        <li><a href="#">Tin tức</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>Hỗ trợ</h4>
+                    <ul>
+                        <li><a href="#">Chính sách bảo hành</a></li>
+                        <li><a href="#">Đổi trả hàng</a></li>
+                        <li><a href="#">FAQ</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>Liên hệ</h4>
+                    <p>📞 1800 6789</p>
+                    <p>📧 support@gridmart.vn</p>
+                    <p>📍 TP. Hồ Chí Minh</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2025 GridMart. Bài tập PBT_04 - Lê Duy Bách</p>
+            </div>
+        </footer>
+
+    </div>
+
+</body>
+</html>

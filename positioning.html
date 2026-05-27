@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>B1 — Positioning Playground</title>
+    <link rel="stylesheet" href="positioning.css">
+</head>
+<body>
+
+    <!-- Fixed Header -->
+    <header class="site-header">
+        <div class="header-inner">
+            <div class="logo">🛒 ShopDemo</div>
+            <nav class="nav-links">
+                <a href="#">Trang chủ</a>
+                <a href="#">Sản phẩm</a>
+                <a href="#">Về chúng tôi</a>
+                <a href="#">Liên hệ</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Layout với sidebar -->
+    <div class="page-wrapper">
+
+        <!-- Sticky Sidebar -->
+        <aside class="sidebar">
+            <h3>Danh mục</h3>
+            <ul>
+                <li><a href="#">Điện thoại</a></li>
+                <li><a href="#">Laptop</a></li>
+                <li><a href="#">Phụ kiện</a></li>
+                <li><a href="#">Máy tính bảng</a></li>
+                <li><a href="#">Đồng hồ thông minh</a></li>
+                <li><a href="#">Camera</a></li>
+            </ul>
+            <hr>
+            <h3>Lọc giá</h3>
+            <ul>
+                <li><a href="#">Dưới 1 triệu</a></li>
+                <li><a href="#">1 - 5 triệu</a></li>
+                <li><a href="#">5 - 10 triệu</a></li>
+                <li><a href="#">Trên 10 triệu</a></li>
+            </ul>
+        </aside>
+
+        <!-- Main content -->
+        <main class="main-content">
+            <h2>Sản phẩm nổi bật</h2>
+
+            <div class="product-grid">
+                <!-- Card 1 với badge HOT -->
+                <div class="product-card">
+                    <span class="badge-hot">HOT</span>
+                    <div class="card-img">📱</div>
+                    <div class="card-body">
+                        <h4>iPhone 15 Pro Max</h4>
+                        <p class="price">29.990.000đ</p>
+                        <button class="btn-buy">Mua ngay</button>
+                    </div>
+                </div>
+
+                <!-- Card 2 với badge HOT -->
+                <div class="product-card">
+                    <span class="badge-hot">HOT</span>
+                    <div class="card-img">💻</div>
+                    <div class="card-body">
+                        <h4>MacBook Air M3</h4>
+                        <p class="price">32.490.000đ</p>
+                        <button class="btn-buy">Mua ngay</button>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <div class="card-img">🎧</div>
+                    <div class="card-body">
+                        <h4>AirPods Pro 2</h4>
+                        <p class="price">6.490.000đ</p>
+                        <button class="btn-buy">Mua ngay</button>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <div class="card-img">⌚</div>
+                    <div class="card-body">
+                        <h4>Apple Watch S9</h4>
+                        <p class="price">11.990.000đ</p>
+                        <button class="btn-buy">Mua ngay</button>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <div class="card-img">📷</div>
+                    <div class="card-body">
+                        <h4>Sony A7 IV</h4>
+                        <p class="price">59.990.000đ</p>
+                        <button class="btn-buy">Mua ngay</button>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <div class="card-img">🖥️</div>
+                    <div class="card-body">
+                        <h4>LG 4K Monitor 27"</h4>
+                        <p class="price">14.990.000đ</p>
+                        <button class="btn-buy">Mua ngay</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Thêm nội dung giả để có thể scroll -->
+            <div style="height: 500px; margin-top: 40px; background: #f5f5f5; border-radius: 8px; display:flex; align-items:center; justify-content:center; color:#999;">
+                <p>Scroll xuống để thấy header fixed và sidebar sticky hoạt động</p>
+            </div>
+        </main>
+    </div>
+
+    <!-- Scroll to top button (fixed) -->
+    <button class="scroll-top-btn" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">↑</button>
+
+</body>
+</html>

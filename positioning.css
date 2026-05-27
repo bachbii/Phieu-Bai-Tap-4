@@ -1,0 +1,234 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', sans-serif;
+    background: #f0f2f5;
+    color: #333;
+}
+
+/* ===== FIXED HEADER ===== */
+.site-header {
+    position: fixed;         /* luôn ở trên cùng, không cuộn */
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 60px;
+    background: #1a1a2e;
+    z-index: 100;            /* phải ở trên mọi thứ */
+    box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+}
+
+.header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 100%;
+    padding: 0 24px;
+}
+
+.logo {
+    font-size: 20px;
+    font-weight: bold;
+    color: #e94560;
+    letter-spacing: 1px;
+}
+
+.nav-links {
+    display: flex;
+    gap: 24px;
+}
+
+.nav-links a {
+    color: #ccc;
+    text-decoration: none;
+    font-size: 14px;
+    transition: color 0.2s;
+}
+
+.nav-links a:hover {
+    color: #e94560;
+}
+
+/* ===== PAGE LAYOUT ===== */
+/* Cần padding-top bằng chiều cao header để content không bị che */
+.page-wrapper {
+    display: flex;
+    gap: 20px;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 80px 20px 40px; /* 80px = 60px header + 20px thêm */
+}
+
+/* ===== STICKY SIDEBAR ===== */
+.sidebar {
+    width: 220px;
+    flex-shrink: 0;           /* không cho sidebar co lại */
+    position: sticky;
+    top: 80px;                /* 60px header + 20px gap */
+    /* lưu ý: sticky chỉ hoạt động khi parent đủ cao để scroll */
+    background: #fff;
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    height: fit-content;      /* quan trọng — không kéo dài hết chiều cao */
+}
+
+.sidebar h3 {
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: #999;
+    margin-bottom: 12px;
+}
+
+.sidebar ul {
+    list-style: none;
+    margin-bottom: 16px;
+}
+
+.sidebar ul li {
+    margin-bottom: 8px;
+}
+
+.sidebar ul li a {
+    text-decoration: none;
+    color: #444;
+    font-size: 14px;
+    transition: color 0.2s;
+    display: block;
+    padding: 4px 8px;
+    border-radius: 6px;
+}
+
+.sidebar ul li a:hover {
+    color: #e94560;
+    background: #ffeef1;
+}
+
+.sidebar hr {
+    border: none;
+    border-top: 1px solid #eee;
+    margin: 12px 0;
+}
+
+/* ===== MAIN CONTENT ===== */
+.main-content {
+    flex: 1;
+}
+
+.main-content h2 {
+    font-size: 22px;
+    margin-bottom: 20px;
+    color: #1a1a2e;
+}
+
+/* ===== PRODUCT GRID ===== */
+.product-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+}
+
+/* ===== PRODUCT CARD với BADGE ===== */
+.product-card {
+    position: relative;      /* để badge absolute tham chiếu vào đây */
+    background: #fff;
+    border-radius: 12px;
+    overflow: hidden;
+    width: calc(33.333% - 12px);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    transition: transform 0.2s, box-shadow 0.2s;
+    cursor: pointer;
+}
+
+.product-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 24px rgba(0,0,0,0.15);
+}
+
+/* Badge HOT — absolute theo góc card */
+.badge-hot {
+    position: absolute;      /* tham chiếu .product-card (có relative) */
+    top: 10px;
+    right: 10px;
+    background: #e94560;
+    color: #fff;
+    font-size: 11px;
+    font-weight: bold;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;      /* hình tròn */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 2;
+}
+
+.card-img {
+    height: 120px;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 48px;
+}
+
+.card-body {
+    padding: 14px;
+}
+
+.card-body h4 {
+    font-size: 14px;
+    margin-bottom: 6px;
+    color: #222;
+}
+
+.price {
+    color: #e94560;
+    font-weight: bold;
+    font-size: 15px;
+    margin-bottom: 10px;
+}
+
+.btn-buy {
+    width: 100%;
+    padding: 8px;
+    background: #e94560;
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 13px;
+    transition: background 0.2s;
+}
+
+.btn-buy:hover {
+    background: #c73652;
+}
+
+/* ===== SCROLL TO TOP — FIXED ===== */
+.scroll-top-btn {
+    position: fixed;        /* cố định theo viewport */
+    bottom: 30px;
+    right: 30px;
+    width: 48px;
+    height: 48px;
+    background: #1a1a2e;
+    color: #fff;
+    border: none;
+    border-radius: 50%;     /* hình tròn */
+    font-size: 20px;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+    transition: background 0.2s, transform 0.2s;
+    z-index: 99;
+}
+
+.scroll-top-btn:hover {
+    background: #e94560;
+    transform: translateY(-3px);
+}
